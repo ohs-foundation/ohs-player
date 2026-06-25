@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OHS Player · Project Status</title>
+<meta name="description" content="OHS Player v1.0.0-alpha delivery status across all workstreams. Target: July 10, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple:     #5A44C4;
+  --purple-lt:  #EAE7F8;
+  --purple-mid: #7158C9;
+  --indigo:     #3D2D9E;
+  --blue:       #2D86C4;
+  --blue-lt:    #E3F1FA;
+  --navy:       #1A1A2E;
+  --navy-soft:  #16213E;
+  --white:      #FFFFFF;
+  --off-white:  #F7F8FC;
+  --border:     #E2E6F0;
+  --text:       #1A1A2E;
+  --muted:      #6B7280;
+  --green:      #16A34A;
+  --green-lt:   #DCFCE7;
+  --green-bd:   #86EFAC;
+  --amber:      #D97706;
+  --amber-lt:   #FEF3C7;
+  --amber-bd:   #FCD34D;
+  --teal:       #0891B2;
+  --teal-lt:    #E0F2FE;
+  --gray-lt:    #F1F5F9;
+  --mono:       'IBM Plex Mono', monospace;
+  --sans:       'Hanken Grotesk', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--off-white);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ── */
+.nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.nav-logo-text .name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+}
+.nav-logo-text .sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--purple); }
+.nav-links a.active { color: var(--purple); }
+.nav-cta {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--purple);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--indigo); color: var(--white); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 4rem 1.5rem 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(90,68,196,0.2);
+}
+.hero-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #94A3B8;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 99px;
+  padding: 4px 12px;
+  margin-bottom: 1.25rem;
+}
+.pulse {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.9rem;
+  max-width: 680px;
+}
+.hero h1 .accent { color: #818CF8; }
+.hero-desc {
+  font-size: 1rem;
+  color: #94A3B8;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  line-height: 1.65;
+}
+.hero-desc a {
+  color: #818CF8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+  min-width: 110px;
+}
+.stat-val {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-val.purple { color: #818CF8; }
+.stat-val.green  { color: #4ADE80; }
+.stat-val.amber  { color: #FCD34D; }
+.stat-lbl {
+  font-size: 11px;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.hero-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(90,68,196,0.25);
+  border: 1px solid rgba(129,140,248,0.3);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #C7D2FE;
+}
+.hero-target strong { color: var(--white); }
+
+/* ── SECTION WRAPPER ── */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.section-head {
+  margin-bottom: 2rem;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+  max-width: 620px;
+}
+
+/* ── FOUNDATION BAND ── */
+.foundation-band {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.foundation-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+}
+.foundation-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.foundation-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.foundation-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.foundation-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+  max-width: 520px;
+  line-height: 1.5;
+}
+.foundation-note {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--gray-lt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 11px;
+  max-width: 460px;
+  line-height: 1.5;
+}
+.foundation-libs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lib-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+.lib-name {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--navy);
+}
+.lib-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+.tag-beta   { background: var(--purple-lt); color: var(--purple); }
+.tag-alpha  { background: var(--blue-lt);   color: var(--blue); }
+.tag-soon   { background: var(--amber-lt);  color: var(--amber); }
+
+/* ── WORKSTREAM CARDS ── */
+.ws-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.ws-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.2s;
+}
+.ws-card:hover {
+  box-shadow: 0 4px 24px rgba(90,68,196,0.08);
+}
+.ws-card.visible { opacity: 1; transform: none; }
+
+.ws-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem 0.85rem;
+  cursor: pointer;
+  user-select: none;
+}
+.ws-icon {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: var(--purple-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.ws-info { flex: 1; min-width: 0; }
+.ws-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.ws-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.ws-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ws-pct {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-family: var(--sans);
+}
+.s-green  { background: var(--green-lt);  color: #15803D; border: 1px solid var(--green-bd); }
+.s-amber  { background: var(--amber-lt);  color: #92400E; border: 1px solid var(--amber-bd); }
+.s-blue   { background: var(--blue-lt);   color: #1D5F8F; border: 1px solid #93C5FD; }
+.expand-icon {
+  width: 18px; height: 18px;
+  color: var(--muted);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.ws-card.open .expand-icon { transform: rotate(180deg); }
+
+/* Rail */
+.ws-rail {
+  padding: 0 1.3rem 0.85rem;
+}
+.rail-track {
+  height: 6px;
+  background: var(--gray-lt);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.rail-fill {
+  height: 100%;
+  border-radius: 99px;
+  width: 0%;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+.rf-purple { background: linear-gradient(90deg, var(--indigo), var(--purple-mid)); }
+.rf-blue   { background: linear-gradient(90deg, var(--blue), #56B4E9); }
+
+/* Expand body */
+.ws-body {
+  border-top: 1px solid var(--border);
+  padding: 1.1rem 1.3rem 1.2rem;
+  display: none;
+}
+.ws-card.open .ws-body { display: block; }
+
+.ws-goal {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.epic-section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.epics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+.epic-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+.epic-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ed-done    { background: var(--green); }
+.ed-active  { background: var(--purple); }
+.ed-pending { background: var(--border); }
+.epic-name { flex: 1; }
+.epic-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.ec-done    { background: var(--green-lt);  color: #15803D; }
+.ec-active  { background: var(--purple-lt); color: var(--purple); }
+.ec-pending { background: var(--gray-lt);   color: var(--muted); }
+
+.ws-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--gray-lt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  line-height: 1.55;
+  margin-top: 0.75rem;
+}
+.ws-note.note-amber {
+  background: var(--amber-lt);
+  border-color: var(--amber-bd);
+  color: #78350F;
+}
+
+.ws-v2 {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.v2-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 7px;
+}
+.v2-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v2-item {
+  font-size: 12px;
+  color: #1D5F8F;
+  background: var(--blue-lt);
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 3px 10px;
+}
+
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--purple);
+  margin-top: 1rem;
+  transition: gap 0.2s;
+}
+.detail-link:hover { gap: 8px; }
+.detail-link svg { width: 14px; height: 14px; }
+
+/* ── LEGEND ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+/* ── NOTES BAND ── */
+.notes-band {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── ROADMAP TEASER ── */
+.roadmap-teaser {
+  background: var(--navy);
+  padding: 3rem 1.5rem;
+}
+.roadmap-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.roadmap-text {}
+.roadmap-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.roadmap-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.roadmap-desc {
+  font-size: 13.5px;
+  color: #94A3B8;
+  max-width: 480px;
+  line-height: 1.6;
+}
+.roadmap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.roadmap-btn:hover { background: var(--indigo); color: var(--white); }
+.roadmap-btn svg { width: 16px; height: 16px; }
+
+/* ── FOOTER ── */
+.footer {
+  background: #0F0F1A;
+  padding: 2.5rem 1.5rem;
+}
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand-text .name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+.footer-brand-text .sub {
+  font-size: 11px;
+  color: #475569;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-links a {
+  font-size: 12px;
+  color: #475569;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: #818CF8; }
+.footer-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #334155;
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1E293B;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero { padding: 2.5rem 1.2rem 3rem; }
+  .nav-links { display: none; }
+  .ws-right .ws-pct { font-size: 1.1rem; }
+  .roadmap-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-card, .rail-fill { transition: none; }
+  .pulse { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="13" height="13" rx="3" fill="#5A44C4"/>
+        <rect x="18" y="1" width="13" height="13" rx="3" fill="#2D86C4"/>
+        <rect x="1" y="18" width="13" height="13" rx="3" fill="#7158C9"/>
+        <rect x="18" y="18" width="13" height="13" rx="3" fill="#3D2D9E"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="name">OHS Player</span>
+        <span class="sub">Open Health Stack</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Status</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/ohs-foundation/ohs-player" target="_blank">GitHub</a>
+      <a href="https://developers.google.com/open-health-stack/overview" target="_blank">OHS Docs</a>
+    </div>
+    <a href="roadmap.html" class="nav-cta">View Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg-circle" style="width:500px;height:500px;top:-180px;right:-120px;"></div>
+    <div class="hero-bg-circle" style="width:300px;height:300px;top:40px;right:80px;"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="pulse"></span>
+      v1.0.0-alpha in active development
+    </div>
+    <h1>OHS Player<br><span class="accent">Project Status</span></h1>
+    <p class="hero-desc">
+      A cross-stack reference toolkit for the <a href="https://developers.google.com/open-health-stack/overview" target="_blank">Open Health Stack</a> that enables implementors to plug, play, and deploy OHS components with minimal effort. Covering the full stack from KMP mobile client to analytics pipeline.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-val purple">6</div>
+        <div class="stat-lbl">Workstreams</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val green">5 / 6</div>
+        <div class="stat-lbl">On track</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">~85%</div>
+        <div class="stat-lbl">Overall progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val amber">Jul 10</div>
+        <div class="stat-lbl">Alpha target</div>
+      </div>
+    </div>
+    <div class="hero-target">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Target release: <strong>v1.0.0-alpha &nbsp;|&nbsp; July 10, 2026</strong>
+    </div>
+  </div>
+</header>
+
+<!-- FOUNDATIONAL COMPONENTS BAND -->
+<div class="foundation-band">
+  <div class="foundation-inner">
+    <div class="foundation-top">
+      <div>
+        <div class="foundation-label">Dependency layer</div>
+        <div class="foundation-title">OHS Foundational Components (KMP Libraries)</div>
+        <div class="foundation-desc">
+          The core Kotlin Multiplatform libraries being migrated from the original Android FHIR SDK to support Android, iOS, desktop, and web. These underpin the OHS Player client app and are tracked separately by the OHS Foundation.
+        </div>
+      </div>
+      <div class="foundation-note">
+        OHS Player v1.0.0-alpha uses available snapshots and pre-release builds. Some library releases are still in progress and will be finalised in July alongside the player release.
+      </div>
+    </div>
+    <div class="foundation-libs">
+      <div class="lib-chip">
+        <span class="lib-name">kotlin-fhir</span>
+        <span class="lib-tag tag-beta">v1.0.0-beta05</span>
+      </div>
+      <div class="lib-chip">
+        <span class="lib-name">kotlin-fhirpath</span>
+        <span class="lib-tag tag-beta">v1.0.0-beta03</span>
+      </div>
+      <div class="lib-chip">
+        <span class="lib-name">kotlin-fhir-data-capture</span>
+        <span class="lib-tag tag-alpha">v2.0.0-alpha02</span>
+      </div>
+      <div class="lib-chip">
+        <span class="lib-name">kotlin-fhir-engine</span>
+        <span class="lib-tag tag-soon">beta July</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSTREAMS -->
+<div class="section">
+  <div class="section-head">
+    <div class="eyebrow">v1.0.0-alpha delivery</div>
+    <div class="section-title">Workstream Status</div>
+    <div class="section-sub">Click any workstream to see the delivery details, epics, and what is planned for v2.</div>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span> Done</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span> In progress</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--border)"></span> Pending</span>
+  </div>
+
+  <div class="ws-grid">
+
+    <!-- 1. CLIENT APP -->
+    <div class="ws-card" data-delay="0">
+      <div class="ws-header" onclick="toggleCard(this)">
+        <div class="ws-icon">&#128241;</div>
+        <div class="ws-info">
+          <div class="ws-name">Client App</div>
+          <div class="ws-sub">Kotlin Multiplatform reference app &nbsp;|&nbsp; Android, iOS, Desktop, Web</div>
+        </div>
+        <div class="ws-right">
+          <div class="ws-pct">90%</div>
+          <span class="status-badge s-green">On track</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="ws-rail">
+        <div class="rail-track"><div class="rail-fill rf-purple" data-pct="90"></div></div>
+      </div>
+      <div class="ws-body">
+        <div class="ws-goal">
+          <strong>v1 goal:</strong> A configurable reference app where UI, data elements, and simple workflows can be set via configuration files based on a FHIR Implementation Guide. Covers FHIR SDC data capture and template-based extraction across Android, iOS, Desktop, and Web from a single Kotlin source tree. The app renders healthcare UI from configuration rather than hand-written mapping code.
+        </div>
+        <div class="epic-section-label">v1 epics</div>
+        <div class="epics-list">
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Data Transformation &nbsp;&mdash;&nbsp; FHIR resources projected into typed view-state via declarative config</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Configuration Engine &nbsp;&mdash;&nbsp; config parsing and workflow mapping from a FHIR IG, including views and registers</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Data Capture &amp; Extraction &nbsp;&mdash;&nbsp; FHIR SDC questionnaire rendering and template-based extraction</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">CI/CD and platform targets &nbsp;&mdash;&nbsp; Android, iOS, Desktop, Web builds</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Reference use case &nbsp;&mdash;&nbsp; community health / immunization end-to-end scenario</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Documentation and packaging</span><span class="epic-chip ec-active">In progress</span></div>
+        </div>
+        <div class="ws-note note-amber">
+          Sync with the FHIR Gateway is planned for v2 and depends on the upcoming kotlin-fhir-engine beta release in July.
+        </div>
+        <div class="ws-v2">
+          <div class="v2-label">Planned for v2</div>
+          <div class="v2-items">
+            <span class="v2-item">Sync (FHIR Gateway, location / CareTeam / Org scoped)</span>
+            <span class="v2-item">StructureMap-based extraction</span>
+            <span class="v2-item">$Apply Lite / CarePlan generation</span>
+            <span class="v2-item">Workflow scheduling (due, overdue, expired tasks)</span>
+            <span class="v2-item">In-app reports</span>
+          </div>
+        </div>
+        <a href="workstream-client.html" class="detail-link">Full workstream details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- 2. BACKEND -->
+    <div class="ws-card" data-delay="1">
+      <div class="ws-header" onclick="toggleCard(this)">
+        <div class="ws-icon">&#128274;</div>
+        <div class="ws-info">
+          <div class="ws-name">Backend</div>
+          <div class="ws-sub">FHIR Information Gateway &nbsp;|&nbsp; access control and custom endpoints</div>
+        </div>
+        <div class="ws-right">
+          <div class="ws-pct">90%</div>
+          <span class="status-badge s-green">On track</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="ws-rail">
+        <div class="rail-track"><div class="rail-fill rf-purple" data-pct="90"></div></div>
+      </div>
+      <div class="ws-body">
+        <div class="ws-goal">
+          <strong>v1 goal:</strong> A fully extensible FHIR Gateway layer that brings together the FHIR Information Gateway, Keycloak, and any FHIR server (HAPI, Smile, Google Health API) to provide authentication, access control, and all backend APIs required by both the Web Admin portal and the KMP client app. Enables healthcare organisations to manage users, roles, and organisational hierarchies that form the foundation for patient data access control. Implementors can extend the gateway with custom endpoints and access checkers without modifying core code.
+        </div>
+        <div class="epic-section-label">v1 epics</div>
+        <div class="epics-list">
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Plugin Architecture &nbsp;&mdash;&nbsp; custom endpoints and access checkers loaded into FHIR Gateway at runtime</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">OIDC / Keycloak integration &nbsp;&mdash;&nbsp; auth flows and token handling</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">User Management API &nbsp;&mdash;&nbsp; transactional Practitioner and Keycloak account creation</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Web Admin APIs &nbsp;&mdash;&nbsp; user, role, organisation, and CareTeam management endpoints</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Location hierarchy API &nbsp;&mdash;&nbsp; location CRUD and hierarchy management endpoint</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">End-to-end setup &nbsp;&mdash;&nbsp; multi-level setup support via existing APIs</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-pending"></span><span class="epic-name">FHIR Resource Browser API &nbsp;&mdash;&nbsp; backend support for patient data browsing</span><span class="epic-chip ec-pending">Pending</span></div>
+        </div>
+        <div class="ws-note">
+          FHIR Resource Browser API is pending but on track for July 10. Location hierarchy completion unblocks both this and the Web Portal location management feature.
+        </div>
+        <div class="ws-v2">
+          <div class="v2-label">Planned for v2</div>
+          <div class="v2-items">
+            <span class="v2-item">Sync filtering (location / CareTeam / Org scoped)</span>
+            <span class="v2-item">Bulk upload APIs (users, locations, orgs via CSV/Excel)</span>
+            <span class="v2-item">Role-scoped admin endpoints</span>
+            <span class="v2-item">Approval workflows</span>
+          </div>
+        </div>
+        <a href="workstream-backend.html" class="detail-link">Full workstream details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- 3. WEB PORTAL -->
+    <div class="ws-card" data-delay="2">
+      <div class="ws-header" onclick="toggleCard(this)">
+        <div class="ws-icon">&#128187;</div>
+        <div class="ws-info">
+          <div class="ws-name">Web Portal</div>
+          <div class="ws-sub">Browser-based admin and programme management interface</div>
+        </div>
+        <div class="ws-right">
+          <div class="ws-pct">85%</div>
+          <span class="status-badge s-green">On track</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="ws-rail">
+        <div class="rail-track"><div class="rail-fill rf-purple" data-pct="85"></div></div>
+      </div>
+      <div class="ws-body">
+        <div class="ws-goal">
+          <strong>v1 goal:</strong> A web-based administration interface for programme administrators and officials. Administrators manage user accounts, team structure, and location hierarchies with role assignments and organisational relationships reflected immediately in mobile sync scoping. Programme officials can navigate structured patient records via an integrated FHIR resource browser, with clinical resources organised by programme and date providing longitudinal programme-level visibility.
+        </div>
+        <div class="epic-section-label">v1 epics</div>
+        <div class="epics-list">
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Foundational components &nbsp;&mdash;&nbsp; monorepo, design system, OIDC auth, core library</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">User and role management &nbsp;&mdash;&nbsp; create, edit, deactivate users and assign roles</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Organisation and CareTeam management &nbsp;&mdash;&nbsp; org hierarchy and team structure</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">UI design system</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Location hierarchy &nbsp;&mdash;&nbsp; tree view and location CRUD (pending backend completion)</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">End-to-end setup wizard &nbsp;&mdash;&nbsp; guided onboarding flow</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-pending"></span><span class="epic-name">FHIR Browser &nbsp;&mdash;&nbsp; patient data timeline and clinical resources via Cinder integration</span><span class="epic-chip ec-pending">Pending</span></div>
+        </div>
+        <div class="ws-note">
+          FHIR Browser reuses the Cinder implementation and is on track for July 10. Sync scoping for mobile is driven by the user assignments configured here, not by the web portal itself.
+        </div>
+        <div class="ws-v2">
+          <div class="v2-label">Planned for v2</div>
+          <div class="v2-items">
+            <span class="v2-item">Adoptable UI widgets and configurable layout</span>
+            <span class="v2-item">Role-based access and approval workflows</span>
+            <span class="v2-item">Bulk CSV/Excel import (users, locations, orgs)</span>
+            <span class="v2-item">District-level admin scoping</span>
+          </div>
+        </div>
+        <a href="workstream-web.html" class="detail-link">Full workstream details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- 4. ANALYTICS -->
+    <div class="ws-card" data-delay="3">
+      <div class="ws-header" onclick="toggleCard(this)">
+        <div class="ws-icon">&#128202;</div>
+        <div class="ws-info">
+          <div class="ws-name">Analytics</div>
+          <div class="ws-sub">FHIR Data Pipes pipeline &nbsp;|&nbsp; PostgreSQL &nbsp;|&nbsp; Apache Superset</div>
+        </div>
+        <div class="ws-right">
+          <div class="ws-pct">75%</div>
+          <span class="status-badge s-green">On track</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="ws-rail">
+        <div class="rail-track"><div class="rail-fill rf-blue" data-pct="75"></div></div>
+      </div>
+      <div class="ws-body">
+        <div class="ws-goal">
+          <strong>v1 goal:</strong> A reference analytics pipeline built on FHIR Data Pipes that automatically flattens FHIR resources from both the OHS Player client app and the Web Admin into analytics-ready tables. Gives programme officials ready-made dashboards and indicator views without writing FHIR queries, and serves as a starting point for implementors to build programme-specific analytics. Pipeline: OHS Player app and Web Admin &rarr; HAPI FHIR &rarr; FHIR Data Pipes &rarr; PostgreSQL &rarr; Apache Superset.
+        </div>
+        <div class="epic-section-label">v1 epics</div>
+        <div class="epics-list">
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Test data &nbsp;&mdash;&nbsp; 10k patients across 11 resource types (community health use case)</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">ViewDefinitions &nbsp;&mdash;&nbsp; 11 resource types (7 updated, 4 new: Group, RelatedPerson, CarePlan, Task)</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Reference indicator SQLs &nbsp;&mdash;&nbsp; 12 indicators with time and location breakdowns</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Pipeline validation &nbsp;&mdash;&nbsp; local setup fully tested end to end</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Reference dashboard &nbsp;&mdash;&nbsp; Superset dashboard with 12 indicators and audit trail view</span><span class="epic-chip ec-active">80% done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Dev instance setup &nbsp;&mdash;&nbsp; final deployment on shared dev infrastructure</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Documentation &nbsp;&mdash;&nbsp; authoring guide, runbook, indicator extension guide</span><span class="epic-chip ec-active">In progress</span></div>
+        </div>
+        <div class="ws-note">
+          Full dashboard setup depends on live data flowing from the completed client app use case and Web Admin. Both are on track for July 10.
+        </div>
+        <div class="ws-v2">
+          <div class="v2-label">Planned for v2</div>
+          <div class="v2-items">
+            <span class="v2-item">Dashboard SSO</span>
+            <span class="v2-item">Custom ViewDefinition editor</span>
+            <span class="v2-item">Programme-specific indicator packs</span>
+            <span class="v2-item">Synthetic data seeding tooling</span>
+          </div>
+        </div>
+        <a href="workstream-analytics.html" class="detail-link">Full workstream details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- 5. INFRASTRUCTURE -->
+    <div class="ws-card" data-delay="4">
+      <div class="ws-header" onclick="toggleCard(this)">
+        <div class="ws-icon">&#9881;&#65039;</div>
+        <div class="ws-info">
+          <div class="ws-name">Infrastructure</div>
+          <div class="ws-sub">Reference deployment scripts and Docker Compose configuration</div>
+        </div>
+        <div class="ws-right">
+          <div class="ws-pct">80%</div>
+          <span class="status-badge s-green">On track</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="ws-rail">
+        <div class="rail-track"><div class="rail-fill rf-purple" data-pct="80"></div></div>
+      </div>
+      <div class="ws-body">
+        <div class="ws-goal">
+          <strong>v1 goal:</strong> Reference deployment scripts and Docker Compose configuration enabling any implementor to spin up the complete OHS Player stack in a local environment with a single command. Covers HAPI FHIR, FHIR Information Gateway, Keycloak, Web Admin, and Analytics pipeline. The fastest path from zero to a running OHS reference demo for development, testing, and evaluation.
+        </div>
+        <div class="epic-section-label">v1 epics</div>
+        <div class="epics-list">
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">Core local environment &nbsp;&mdash;&nbsp; Docker Compose bundle with HAPI FHIR, Keycloak, FHIR Info Gateway</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-done"></span><span class="epic-name">App build and signing &nbsp;&mdash;&nbsp; KMP build pipeline, Android and iOS signing</span><span class="epic-chip ec-done">Done</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Extended stack &nbsp;&mdash;&nbsp; Data Pipes, Web Admin, and Analytics containers (pending analytics)</span><span class="epic-chip ec-active">90%</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Documentation and deployment guides &nbsp;&mdash;&nbsp; end-to-end setup instructions</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-pending"></span><span class="epic-name">Public demo instance &nbsp;&mdash;&nbsp; hosted environment for evaluation (pending client and web use cases)</span><span class="epic-chip ec-pending">Pending</span></div>
+        </div>
+        <div class="ws-note">
+          Overall progress is dependent on completion of the client app use case and Web Admin. Both are on track, keeping infrastructure on schedule for July 10.
+        </div>
+        <div class="ws-v2">
+          <div class="v2-label">Planned for v2</div>
+          <div class="v2-items">
+            <span class="v2-item">Cloud templates (AWS / GCP)</span>
+            <span class="v2-item">Production hardening</span>
+            <span class="v2-item">Security scanning</span>
+          </div>
+        </div>
+        <a href="workstream-infra.html" class="detail-link">Full workstream details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- 6. DOCUMENTATION -->
+    <div class="ws-card" data-delay="5">
+      <div class="ws-header" onclick="toggleCard(this)">
+        <div class="ws-icon">&#128218;</div>
+        <div class="ws-info">
+          <div class="ws-name">Documentation and Packaging</div>
+          <div class="ws-sub">Docusaurus docs site &nbsp;|&nbsp; release packaging &nbsp;|&nbsp; community landing page</div>
+        </div>
+        <div class="ws-right">
+          <div class="ws-pct">40%</div>
+          <span class="status-badge s-amber">In progress</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="ws-rail">
+        <div class="rail-track"><div class="rail-fill rf-purple" data-pct="40"></div></div>
+      </div>
+      <div class="ws-body">
+        <div class="ws-goal">
+          <strong>v1 goal:</strong> Everything a programme implementor, product owner, or engineer needs to go from zero to running the OHS Player reference stack in the least time possible. Covers setup, configuration, and deployment across all workstreams. Includes a community-facing landing page for the OHS Player project and versioned release artefacts.
+        </div>
+        <div class="epic-section-label">v1 epics</div>
+        <div class="epics-list">
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">Documentation site &nbsp;&mdash;&nbsp; end-to-end guides hosted on Docusaurus</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-active"></span><span class="epic-name">OHS Player landing page &nbsp;&mdash;&nbsp; community-facing overview and getting started</span><span class="epic-chip ec-active">In progress</span></div>
+          <div class="epic-row"><span class="epic-dot ed-pending"></span><span class="epic-name">Packaging &nbsp;&mdash;&nbsp; versioned release notes, Docker image tags, npm and Maven artefacts</span><span class="epic-chip ec-pending">Pending</span></div>
+          <div class="epic-row"><span class="epic-dot ed-pending"></span><span class="epic-name">Test plan &nbsp;&mdash;&nbsp; post-release validation plan (kicks off 2 weeks after July 10)</span><span class="epic-chip ec-pending">Post-release</span></div>
+        </div>
+        <div class="ws-note">
+          Documentation is a cross-cutting workstream and is being written in parallel with each workstream reaching completion. Packaging and release notes are finalised at release time.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- NOTES BAND -->
+<div class="notes-band">
+  <div class="section" style="padding-top:2rem;padding-bottom:2rem;">
+    <div class="eyebrow">Notes</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem;">
+      <div style="background:var(--amber-lt);border:1px solid var(--amber-bd);border-radius:10px;padding:1rem 1.1rem;">
+        <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;">Sync dependency</div>
+        <div style="font-size:13px;color:#78350F;line-height:1.6;">Client sync with the FHIR Gateway depends on the kotlin-fhir-engine beta release, expected July 2026. OHS Player v1 uses available snapshots. Sync is planned for v2 and is not a blocker for the July 10 alpha.</div>
+      </div>
+      <div style="background:var(--green-lt);border:1px solid var(--green-bd);border-radius:10px;padding:1rem 1.1rem;">
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;">Post-release</div>
+        <div style="font-size:13px;color:#166534;line-height:1.6;">A structured test plan kicks off approximately two weeks after the July 10 release. Community feedback and issue triage will run in parallel through the OHS Foundation channels.</div>
+      </div>
+      <div style="background:var(--purple-lt);border:1px solid #C4B5FD;border-radius:10px;padding:1rem 1.1rem;">
+        <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;">Overall confidence</div>
+        <div style="font-size:13px;color:var(--indigo);line-height:1.6;">All six workstreams are on track for the July 10 target. The main cross-workstream dependency is the client app use case and Web Admin completing, which unblocks the analytics dev instance and the public demo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP TEASER -->
+<div class="roadmap-teaser">
+  <div class="roadmap-inner">
+    <div class="roadmap-text">
+      <div class="roadmap-eyebrow">What comes next</div>
+      <div class="roadmap-title">v2 and beyond</div>
+      <div class="roadmap-desc">
+        See the full delivery roadmap covering v1.1.0-beta (Interoperability and Workflows), v1.2.0-GA (Production Blueprints), and the longer-term vision for the OHS Player platform.
+      </div>
+    </div>
+    <a href="roadmap.html" class="roadmap-btn">
+      View full roadmap
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="13" height="13" rx="3" fill="#5A44C4"/>
+        <rect x="18" y="1" width="13" height="13" rx="3" fill="#2D86C4"/>
+        <rect x="1" y="18" width="13" height="13" rx="3" fill="#7158C9"/>
+        <rect x="18" y="18" width="13" height="13" rx="3" fill="#3D2D9E"/>
+      </svg>
+      <div class="footer-brand-text">
+        <div class="name">OHS Player &nbsp;|&nbsp; Open Health Stack Software Foundation</div>
+        <div class="sub">Hosted under the Linux Foundation</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/ohs-foundation/ohs-player" target="_blank">GitHub</a>
+      <a href="https://developers.google.com/open-health-stack/overview" target="_blank">OHS Docs</a>
+      <a href="https://discord.gg/ohs" target="_blank">Discord</a>
+      <a href="https://ohs.community" target="_blank">ohs.community</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-date">Last updated: June 2026 &nbsp;|&nbsp; v1.0.0-alpha target: July 10, 2026</div>
+  </div>
+</footer>
+
+<script>
+function toggleCard(header) {
+  const card = header.closest('.ws-card');
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open', !isOpen);
+}
+
+// Intersection observer for card animations
+const cards = document.querySelectorAll('.ws-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0) * 70;
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+        const fill = entry.target.querySelector('.rail-fill');
+        if (fill) fill.style.width = fill.dataset.pct + '%';
+      }, delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+cards.forEach(c => observer.observe(c));
+
+// Trigger immediately for above-fold cards
+setTimeout(() => {
+  cards.forEach(c => {
+    const rect = c.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      c.classList.add('visible');
+      const fill = c.querySelector('.rail-fill');
+      if (fill) fill.style.width = fill.dataset.pct + '%';
+    }
+  });
+}, 120);
+</script>
+</body>
+</html>

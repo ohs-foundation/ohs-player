@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OHS Player &middot; Roadmap</title>
+<meta name="description" content="OHS Player roadmap: Phase 1 wrapping up, Phase 2 and Phase 3 incremental delivery tracks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple:     #5A44C4;
+  --purple-lt:  #EAE7F8;
+  --purple-mid: #7158C9;
+  --indigo:     #3D2D9E;
+  --blue:       #2D86C4;
+  --blue-lt:    #E3F1FA;
+  --navy:       #1A1A2E;
+  --white:      #FFFFFF;
+  --off-white:  #F7F8FC;
+  --border:     #E2E6F0;
+  --text:       #1A1A2E;
+  --muted:      #6B7280;
+  --green:      #16A34A;
+  --green-lt:   #DCFCE7;
+  --green-bd:   #86EFAC;
+  --amber:      #D97706;
+  --amber-lt:   #FEF3C7;
+  --amber-bd:   #FCD34D;
+  --gray-lt:    #F1F5F9;
+  --mono:       'IBM Plex Mono', monospace;
+  --sans:       'Hanken Grotesk', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--off-white); color: var(--text); font-size: 15px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
+/* NAV */
+.nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 1.5rem; position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 1000px; margin: 0 auto; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.nav-logo-text .name { font-weight: 700; font-size: 14px; color: var(--navy); }
+.nav-logo-text .sub  { font-size: 11px; color: var(--muted); }
+.nav-links { display: flex; align-items: center; gap: 1.5rem; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--purple); }
+.nav-back { font-size: 12px; font-weight: 600; color: var(--purple); display: flex; align-items: center; gap: 5px; }
+.nav-back svg { width: 14px; height: 14px; }
+
+/* HERO */
+.page-hero { background: var(--navy); padding: 3.5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.page-hero::before { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(90,68,196,0.2); top: -100px; right: -80px; pointer-events: none; }
+.page-hero-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.page-hero-eyebrow { font-family: var(--mono); font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+.page-hero h1 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 700; color: var(--white); letter-spacing: -0.025em; margin-bottom: 0.75rem; }
+.page-hero h1 .accent { color: #818CF8; }
+.page-hero-desc { font-size: 1rem; color: #94A3B8; max-width: 580px; line-height: 1.65; }
+
+/* STRATEGY NOTE */
+.strategy-band { background: var(--white); border-bottom: 1px solid var(--border); }
+.strategy-inner { max-width: 1000px; margin: 0 auto; padding: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+.strategy-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.strategy-text { flex: 1; min-width: 240px; }
+.strategy-title { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 4px; }
+.strategy-body { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+/* SECTION */
+.section { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
+.eyebrow { font-family: var(--mono); font-size: 10px; color: var(--purple); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+.section-title { font-size: 1.35rem; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+
+/* HORIZONS */
+.horizons { display: flex; flex-direction: column; gap: 2.5rem; }
+.horizon { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); opacity: 0; transform: translateY(20px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.horizon.visible { opacity: 1; transform: none; }
+
+/* HORIZON HEADERS */
+.horizon-header { padding: 1.5rem 1.75rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.h-alpha  .horizon-header { background: #1A1A2E; }
+.h-phase2 .horizon-header { background: var(--purple); }
+.h-phase3 .horizon-header { background: #22243A; }
+
+.horizon-ver { font-family: var(--mono); font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+.h-alpha  .horizon-ver { color: #818CF8; }
+.h-phase2 .horizon-ver { color: #C4B5FD; }
+.h-phase3 .horizon-ver { color: #64748B; }
+
+.horizon-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+.h-alpha  .horizon-name { color: var(--white); }
+.h-phase2 .horizon-name { color: var(--white); }
+.h-phase3 .horizon-name { color: #94A3B8; }
+
+.horizon-tagline { font-size: 13.5px; max-width: 500px; line-height: 1.6; }
+.h-alpha  .horizon-tagline { color: #94A3B8; }
+.h-phase2 .horizon-tagline { color: #DDD6FE; }
+.h-phase3 .horizon-tagline { color: #475569; }
+
+.horizon-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.h-status { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 99px; white-space: nowrap; }
+.hs-wrapping { background: rgba(74,222,128,0.12); color: #4ADE80; border: 1px solid rgba(74,222,128,0.25); }
+.hs-active  { background: rgba(196,181,253,0.2); color: #C4B5FD; border: 1px solid rgba(196,181,253,0.3); }
+.hs-future  { background: rgba(100,116,139,0.15); color: #64748B; border: 1px solid rgba(100,116,139,0.2); }
+.horizon-date { font-family: var(--mono); font-size: 12px; }
+.h-alpha  .horizon-date { color: #64748B; }
+.h-phase2 .horizon-date { color: #A78BFA; }
+.h-phase3 .horizon-date { color: #374151; }
+
+/* HORIZON BODY */
+.horizon-body { background: var(--white); padding: 1.5rem 1.75rem; }
+.ws-section { margin-bottom: 1.5rem; }
+.ws-section:last-child { margin-bottom: 0; }
+.ws-section-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.feature-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text); background: var(--off-white); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; line-height: 1.45; }
+.feature-item.done   { background: var(--green-lt); border-color: var(--green-bd); }
+.feature-item.active { background: var(--purple-lt); border-color: #C4B5FD; }
+.feature-item.ai     { background: #F0EDFF; border-color: #C4B5FD; }
+
+.fi-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.fd-done   { background: var(--green); }
+.fd-active { background: var(--purple); }
+.fd-future { background: var(--border); }
+.fd-ai     { background: var(--indigo); }
+
+/* track label for incremental items */
+.track-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 2px 8px; border-radius: 99px; margin-left: auto; flex-shrink: 0;
+  white-space: nowrap;
+}
+.tl-ongoing { background: var(--purple-lt); color: var(--purple); }
+.tl-next    { background: var(--blue-lt);   color: var(--blue); }
+.tl-later   { background: var(--gray-lt);   color: var(--muted); }
+
+/* summary bar for alpha */
+.alpha-summary { background: var(--green-lt); border: 1px solid var(--green-bd); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 13.5px; color: #166534; line-height: 1.6; }
+.alpha-summary strong { font-weight: 600; }
+
+/* incremental note */
+.incremental-note { background: var(--amber-lt); border: 1px solid var(--amber-bd); border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; font-size: 13px; color: #78350F; line-height: 1.55; }
+
+/* GA note */
+.ga-note { background: var(--gray-lt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
+
+/* BACK CTA */
+.back-cta { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 1.5rem; }
+.back-cta-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.back-cta-text { font-size: 14px; color: var(--muted); }
+.back-cta-text strong { color: var(--navy); font-weight: 600; }
+.btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--purple); color: var(--white); font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: 7px; transition: background 0.2s; }
+.btn-primary:hover { background: var(--indigo); color: var(--white); }
+.btn-primary svg { width: 14px; height: 14px; }
+
+/* FOOTER */
+.footer { background: #0F0F1A; padding: 2rem 1.5rem; }
+.footer-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand-text .name { font-size: 13px; font-weight: 600; color: var(--white); }
+.footer-brand-text .sub  { font-size: 11px; color: #475569; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.footer-links a { font-size: 12px; color: #475569; transition: color 0.2s; }
+.footer-links a:hover { color: #818CF8; }
+.footer-date { font-family: var(--mono); font-size: 11px; color: #334155; width: 100%; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #1E293B; }
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .horizon-header { flex-direction: column; }
+  .horizon-meta { align-items: flex-start; }
+  .strategy-inner { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .horizon { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="13" height="13" rx="3" fill="#5A44C4"/>
+        <rect x="18" y="1" width="13" height="13" rx="3" fill="#2D86C4"/>
+        <rect x="1" y="18" width="13" height="13" rx="3" fill="#7158C9"/>
+        <rect x="18" y="18" width="13" height="13" rx="3" fill="#3D2D9E"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="name">OHS Player</span>
+        <span class="sub">Open Health Stack</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Status</a>
+      <a href="roadmap.html" class="active">Roadmap</a>
+      <a href="https://github.com/ohs-foundation/ohs-player" target="_blank">GitHub</a>
+      <a href="https://developers.google.com/open-health-stack/overview" target="_blank">OHS Docs</a>
+    </div>
+    <a href="index.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to status
+    </a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-eyebrow">Delivery roadmap</div>
+    <h1>What we are building<br><span class="accent">and what comes next</span></h1>
+    <p class="page-hero-desc">
+      Phase 1 is wrapping up with the v1.0.0-alpha release. From here, delivery is incremental: workstream tracks ship as they are ready rather than waiting for a single versioned milestone. Phase 2 focuses on interoperability, workflows, and AI foundations. Phase 3 delivers production-ready scale and deployment blueprints.
+    </p>
+  </div>
+</header>
+
+<!-- STRATEGY NOTE -->
+<div class="strategy-band">
+  <div class="strategy-inner">
+    <div class="strategy-icon">&#128257;</div>
+    <div class="strategy-text">
+      <div class="strategy-title">Incremental release strategy</div>
+      <div class="strategy-body">
+        Rather than targeting a single large milestone release for Phase 2 or Phase 3, each workstream ships features as they are ready. This enables parallel progress, clearer resourcing, and faster value delivery to the community. Items within each phase are ordered by priority but are not gated on each other unless explicitly noted.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="horizons">
+
+    <!-- PHASE 1: ALPHA -->
+    <div class="horizon h-alpha" data-delay="0">
+      <div class="horizon-header">
+        <div>
+          <div class="horizon-ver">v1.0.0-alpha</div>
+          <div class="horizon-name">Phase 1: The MVP Sandbox</div>
+          <div class="horizon-tagline">Establishing the foundational boilerplate and core OHS SDK functionality. A fully working reference stack that any team can spin up and evaluate locally.</div>
+        </div>
+        <div class="horizon-meta">
+          <span class="h-status hs-wrapping">Wrapping up</span>
+          <span class="horizon-date">July 2026</span>
+        </div>
+      </div>
+      <div class="horizon-body">
+        <div class="alpha-summary">
+          <strong>Phase 1 is complete.</strong> All six workstreams have delivered their alpha scope. Final packaging, testing, and documentation are in progress. The platform is heading into community review and active district use.
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Client App (KMP)</div>
+          <div class="feature-grid">
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Configurable app from FHIR IG, views and registers</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Data Transformation (FHIR resources to view-state)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>FHIR SDC data capture and template-based extraction</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Authentication (PKCE online, PIN offline)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Android, iOS, Desktop, and Web builds</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>kotlin-fhir-engine Alpha 2 (incl. WASM sync support)</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Reference use case (community health / immunization)</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>OAuth / PKCE login integration for end-to-end demo</div>
+          </div>
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Backend</div>
+          <div class="feature-grid">
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Plugin architecture (custom endpoints and access checkers)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>OIDC / Keycloak integration</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>User management API (Practitioner and Keycloak)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Web Admin APIs (user, org, CareTeam)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Audit event tracking for FHIR backend operations</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Access checker deployment and user role configuration</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Location hierarchy API</div>
+          </div>
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Web Portal</div>
+          <div class="feature-grid">
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Foundational components and design system (Material Design 3)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>User and role management</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Organisation and CareTeam management</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>FHIR Browser deployed on test platform</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Location hierarchy UI</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>End-to-end setup wizard</div>
+          </div>
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Analytics</div>
+          <div class="feature-grid">
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>ViewDefinitions (11 resource types)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Reference indicator SQLs (12 indicators)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Test data (10k patients, community health use case)</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Reference Superset dashboard and audit trail view</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Analytics pipeline on dev infrastructure</div>
+          </div>
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Infrastructure and Documentation</div>
+          <div class="feature-grid">
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>Core Docker Compose bundle (HAPI FHIR, Keycloak, Gateway)</div>
+            <div class="feature-item done"><span class="fi-dot fd-done"></span>App build and signing pipeline</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Extended stack (Data Pipes, Web Admin, Analytics)</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Docusaurus documentation site</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>CI/CD pipeline for Docker Hub and GitHub Registry</div>
+            <div class="feature-item active"><span class="fi-dot fd-active"></span>Public demo instance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="horizon h-phase2" data-delay="1">
+      <div class="horizon-header">
+        <div>
+          <div class="horizon-ver">Phase 2</div>
+          <div class="horizon-name">Interoperability, Workflows, and AI Foundations</div>
+          <div class="horizon-tagline">Incremental delivery across workstream tracks. Features ship as they are ready. Focus on sync, clinical workflows, AI-readiness, and maturing the platform based on real-world deployment feedback.</div>
+        </div>
+        <div class="horizon-meta">
+          <span class="h-status hs-active">In progress</span>
+          <span class="horizon-date">Aug 2026 onwards</span>
+        </div>
+      </div>
+      <div class="horizon-body">
+        <div class="incremental-note">
+          Phase 2 does not have a single release date. Items ship incrementally as workstream tracks complete. The items below are ordered by priority within each workstream.
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-label">Client App</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Sync with FHIR Gateway (location / CareTeam / Org scoped)<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Workflow library migration to KMP (FHIRPath-based, CQL deferred)<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>$Apply Lite: CarePlan and task generation from PlanDefinition</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Adaptive UI: foldable screens, light and dark mode theming</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Workflow scheduling: due, overdue, and expired task visual cues</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>StructureMap-based extraction (on roadmap, non-mandatory for Phase 2)</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>SDC library: missing widgets, compound expressions, adaptive forms</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Remote config ingestion</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>In-app reports via FHIR Measure Reporting</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Clinical intelligence and task follow-up across workflows</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: On-the-fly query-based reporting for programme managers</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Content authoring skills for FHIR IG and questionnaire generation</div>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-label">Foundational Libraries</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>kotlin-fhir-engine beta release and OHS Player integration<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>SDC and Engine libraries transitioned to RC</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Knowledge library separated from workflow library</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>CQL migration to KMP (timeline under evaluation)</div>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-label">Backend</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Sync filtering: location / CareTeam / Org scoped data access<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Role-scoped admin endpoints (district-level permission boundaries)</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Bulk upload APIs: users, locations, orgs via CSV and Excel</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Approval workflows</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Standardised API extension documentation</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Hierarchy caching and performance optimisation</div>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-label">Web Portal</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Audit events UI: accessible view for operations tracking<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Configurable layout and adoptable UI widgets</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Environment variable-based feature toggling</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Bulk CSV and Excel import (users, locations, orgs)</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Role-based access and approval workflows</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>District-level admin scoping</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Configuration change assistance for DHI teams</div>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-label">Analytics</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Dashboard SSO<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>DHIS2 integration for analytics bridging</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Programme-specific indicator packs</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Synthetic data seeding tooling</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Natural language query layer on top of FHIR Data Pipes</div>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-label">Infrastructure and Documentation</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Refined deployment guides and codelabs for implementors<span class="track-label tl-ongoing">Priority</span></div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Maintained public demo instance</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Information architecture for OHS Player reference docs</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>End-to-end tutorials and community contribution guides</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="horizon h-phase3" data-delay="2">
+      <div class="horizon-header">
+        <div>
+          <div class="horizon-ver">Phase 3</div>
+          <div class="horizon-name">Production Blueprints and Scale</div>
+          <div class="horizon-tagline">Scaling for global production with cloud-native architecture, fully remote application orchestration, advanced AI capabilities, and hardened deployment workflows.</div>
+        </div>
+        <div class="horizon-meta">
+          <span class="h-status hs-future">Future</span>
+          <span class="horizon-date">Following Phase 2 tracks</span>
+        </div>
+      </div>
+      <div class="horizon-body">
+        <div class="ga-note">
+          Phase 3 is directional. Priorities will be refined based on community feedback and deployment experience from Phase 2.
+        </div>
+        <div class="ws-section" style="margin-top:1rem;">
+          <div class="ws-section-label">Client App</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Fully remote app orchestration (no app store update required)</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Full platform parity: stable Android, iOS, Desktop, and Web</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Advanced CQL and FHIRPath workflow logic</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Multimodal data capture (voice, image, structured input)</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Automated IPS generation from longitudinal FHIR record</div>
+          </div>
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Backend and Web Portal</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Production-ready deployment workflows: hardened and tested</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Advanced CQL and FHIRPath clinical decision support</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Custom data science views and analytics notebooks</div>
+          </div>
+        </div>
+        <div class="ws-section">
+          <div class="ws-section-label">Analytics and Infrastructure</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Cloud deployment templates (AWS and GCP)</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Infrastructure-as-code for production cloud environments</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>High-volume ETL pipelines to SQL data warehouses</div>
+            <div class="feature-item"><span class="fi-dot fd-future"></span>Custom ViewDefinition editor</div>
+            <div class="feature-item ai"><span class="fi-dot fd-ai"></span>AI: Advanced reporting and query layer for programme analytics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BACK CTA -->
+<div class="back-cta">
+  <div class="back-cta-inner">
+    <div class="back-cta-text">
+      <strong>See where we are today.</strong> Check the live workstream status and progress for the current release.
+    </div>
+    <a href="index.html" class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to status
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="13" height="13" rx="3" fill="#5A44C4"/>
+        <rect x="18" y="1" width="13" height="13" rx="3" fill="#2D86C4"/>
+        <rect x="1" y="18" width="13" height="13" rx="3" fill="#7158C9"/>
+        <rect x="18" y="18" width="13" height="13" rx="3" fill="#3D2D9E"/>
+      </svg>
+      <div class="footer-brand-text">
+        <div class="name">OHS Player &nbsp;|&nbsp; Open Health Stack Software Foundation</div>
+        <div class="sub">Hosted under the Linux Foundation</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/ohs-foundation/ohs-player" target="_blank">GitHub</a>
+      <a href="https://developers.google.com/open-health-stack/overview" target="_blank">OHS Docs</a>
+      <a href="https://discord.gg/ohs" target="_blank">Discord</a>
+      <a href="https://ohs.community" target="_blank">ohs.community</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <div class="footer-date">Last updated: July 2026 &nbsp;|&nbsp; Phase 1 wrapping up &nbsp;|&nbsp; Phase 2 in progress</div>
+  </div>
+</footer>
+
+<script>
+const horizons = document.querySelectorAll('.horizon');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0) * 120;
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06 });
+horizons.forEach(h => observer.observe(h));
+setTimeout(() => {
+  horizons.forEach(h => {
+    if (h.getBoundingClientRect().top < window.innerHeight) h.classList.add('visible');
+  });
+}, 100);
+</script>
+</body>
+</html>
